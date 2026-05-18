@@ -13,6 +13,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from agent.graph import MeetingAssistantGraph
 from stt.deepgram_client import DeepgramSTTClient
 
+
 @asynccontextmanager
 async def lifespan(app: FastAPI):
     print("  Meeting Assistant backend starting …")
@@ -129,6 +130,23 @@ async def ws_endpoint(ws: WebSocket) -> None:
         await session.stop()
 
 
+# ── Public routes ────────────────────────────────────────────────────────────
+
+@app.get("/")
+async def root() -> dict:
+    """Landing route — confirms the server is alive and lists endpoints."""
+    return {
+        "service":   "Aurora — AI Meeting Assistant",
+        "version":   "1.0.0",
+        "status":    "running",
+        "endpoints": {
+            "health":    "/health",
+            "websocket": "/ws",
+            "docs":      "/docs",
+        },
+    }
+
+
 @app.get("/health")
 async def health() -> dict:
-    return {"status": "ok", "service": "AI Meeting Assistant"}
+    return {"status": "ok", "service": "Aurora is Okay"}
